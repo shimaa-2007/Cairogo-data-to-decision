@@ -1,0 +1,25 @@
+# Python & Jupyter cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Raw pack data & labelled reviews (forbidden in submission)
+CairoGo_pack_v03/trips.csv
+CairoGo_pack_v03/recent_labelled.csv
+CairoGo_pack_v03/holdout_inputs.csv
+CairoGo_pack_v03/customers.csv
+CairoGo_pack_v03/drivers.csv
+CairoGo_pack_v03/zones.csv
+reviews/reviews_labelled.csv
+
+# Secrets & local OS files
+.env
+*.pem
+*.key
+.DS_Store
+Thumbs.db
