@@ -1,9 +1,6 @@
 """Part 1 Task 7: Naive Bayes versus a linear SVM on labelled reviews.
 
-Settings follow the student guide (TF-IDF with min_df=3, MultinomialNB,
-LinearSVC). Both models are fit on the training split only. The five
-reported reviews come from the held-out split, where the two models
-predict different rating labels.
+TF-IDF with min_df=3, MultinomialNB, LinearSVC.
 """
 
 from __future__ import annotations

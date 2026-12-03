@@ -1,7 +1,6 @@
 """Part 1 Task 4: one K-means segment per customer in trips.csv.
 
-The method follows the student guide and Lab 8 / Lab 9: build a numeric
-profile, scale it, try k from 2 to 10, and keep diagnostics (silhouette,
+try k from 2 to 10, and keep diagnostics (silhouette,
 seed-to-seed adjusted Rand index, and cluster sizes).
 """
 
