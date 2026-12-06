@@ -1,0 +1,36 @@
+{
+  "zone_lookup": {
+    "downtown": "Downtown",
+    "zamalek": "Zamalek",
+    "garden city": "Garden City",
+    "abdeen": "Abdeen",
+    "shubra": "Shubra",
+    "ramses": "Ramses",
+    "maadi": "Maadi",
+    "nasr city": "Nasr City",
+    "heliopolis": "Heliopolis",
+    "mohandessin": "Mohandessin",
+    "dokki": "Dokki",
+    "agouza": "Agouza",
+    "new cairo": "New Cairo",
+    "6th october district": "6th October District",
+    "6th october": "6th October District",
+    "sheikh zayed": "Sheikh Zayed",
+    "shorouk": "Shorouk",
+    "obour": "Obour",
+    "madinaty": "Madinaty",
+    "helwan district": "Helwan District",
+    "helwan": "Helwan District",
+    "tora": "Tora",
+    "badr city": "Badr City",
+    "qalyub district": "Qalyub District",
+    "qalyub": "Qalyub District",
+    "khanka": "Khanka",
+    "cairo airport": "Cairo Airport"
+  },
+  "unit_change": {
+    "field": "distance_km",
+    "day": "2026-08-27",
+    "factor": 0.621371
+  }
+}

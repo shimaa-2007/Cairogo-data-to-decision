@@ -1,0 +1,25 @@
+zone_name,zone_type,has_metro
+Downtown,downtown,1
+Zamalek,downtown,1
+Garden City,downtown,1
+Abdeen,downtown,1
+Shubra,downtown,1
+Ramses,downtown,1
+Maadi,midtown,1
+Nasr City,midtown,1
+Heliopolis,midtown,1
+Mohandessin,midtown,0
+Dokki,midtown,0
+Agouza,midtown,0
+New Cairo,new_city,0
+6th October District,new_city,0
+Sheikh Zayed,new_city,0
+Shorouk,new_city,0
+Obour,new_city,0
+Madinaty,new_city,0
+Helwan District,suburb,0
+Tora,suburb,0
+Badr City,suburb,0
+Qalyub District,suburb,0
+Khanka,suburb,0
+Cairo Airport,airport,0
