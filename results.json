@@ -171,18 +171,18 @@
  },
  "decision": {
   "rules_version": "V4",
-  "policy_name": "",
+  "policy_name": "budget_priced_lagrangian",
   "public_holdout": {
-   "n_requests": 0,
-   "capacity": 0,
-   "budget": 0,
-   "n_actions": 0,
-   "total_cost": 0,
+   "n_requests": 2879,
+   "capacity": 431,
+   "budget": 8637.0,
+   "n_actions": 431,
+   "total_cost": 8635.0,
    "est_benefit": {
     "no_action": 0,
-    "top_risk_contact": 0,
-    "cost_aware": 0,
-    "proposed": 0
+    "top_risk_contact": 3673.39,
+    "cost_aware": 8857.32,
+    "proposed": 9506.23
    }
   },
   "segments_analysis": {
