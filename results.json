@@ -109,8 +109,7 @@
       "Trip 127873 (midtown, 5.5 km, clear) was missed by Local-k: the three-neighbour estimate was 0.182, below the 0.2 threshold, while fixed k=41 estimated 0.268.",
       "Trip 127920 (new_city, 21.1 km, clear) was missed by Local-k: the three-neighbour estimate was 0.148, below the 0.2 threshold, while fixed k=41 estimated 0.390.",
       "Trip 128143 (midtown, 5.3 km, dust) was missed by Local-k: the three-neighbour estimate was 0.000, below the 0.2 threshold, while fixed k=41 estimated 0.415."
-    ]
-  },
+    ],
   "segment_interpretations": {
     "0": "Cluster 0 is short-trip regulars: 3051 customers (57.0%), about 6.2 requests each, a 21.5% failure rate, 89 EGP average fare, 9.0 km average distance, 5.9% night requests and 60.9% cash payments.",
     "1": "Cluster 1 is long high-fare riders: 1343 customers (25.1%), about 3.9 requests each, a 21.3% failure rate, 150 EGP average fare, 16.3 km average distance, 13.4% night requests and 29.3% cash payments.",
@@ -227,5 +226,6 @@
       },
       "worst_group": "midtown"
     }
+  }
   }
 }
