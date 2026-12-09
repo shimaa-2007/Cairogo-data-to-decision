@@ -1,225 +1,231 @@
 {
- "team_id": "20230603",
- "version": 3,
- "self_reported_holdout_recall": 0.6498,
- "join": {
-  "unmatched_before": 0.0783,
-  "unmatched_zones": [
-   "6th October",
-   "Helwan",
-   "Qalyub"
-  ],
-  "fix": "Mapped legacy pickup_zone names to current zone_name using zones.legacy_name -> zones.zone_name, then joined on the fixed name."
- },
- "shift": {
-  "field": "distance_km",
-  "day_estimate": "2026-08-27",
-  "detail": {
-   "ratio_after_vs_before": 0.621,
-   "interpretation": "distance_km recorded in miles after the new app version (ratio ~ 1/1.609)",
-   "est_fare_unchanged": true
-  }
- },
- "leakage": {
-  "columns_removed": [
-   "cancel_reason",
-   "driver_arrival_min",
-   "trip_rating",
-   "actual_trip_time_min"
-  ],
-  "single_feature_auc": {
-   "cancel_reason": 1.0,
-   "driver_arrival_min": 1.0,
-   "trip_rating": 0.8474,
-   "actual_trip_time_min": 1.0
-  }
- },
- "mnar": {
-  "weather_missing_share": 0.0409,
-  "weather_missing_fail_diff": 0.0294,
-  "rating_missing_share": 0.1767,
-  "rating_missing_fail_diff": 0.0553,
-  "interpretation": "informative"
- },
- "confounding": {
-  "global_slope": -0.2088,
-  "within_slope": 0.4643,
-  "confounder": "pickup_zone_type"
- },
- "validation": {
-  "logistic": {
-   "auc": 0.819,
-   "recall_at_15": 0.3507,
-   "brier": 0.1386,
-   "cost": 0.4239
+  "team_id": "20230603",
+  "version": 3,
+  "self_reported_holdout_recall": 0.6498,
+  "join": {
+    "unmatched_before": 0.0783,
+    "unmatched_zones": [
+      "6th October",
+      "Helwan",
+      "Qalyub"
+    ],
+    "fix": "Mapped legacy pickup_zone names to current zone_name using zones.legacy_name -> zones.zone_name, then joined on the fixed name."
   },
-  "hgb": {
-   "auc": 0.9311,
-   "recall_at_15": 0.5762,
-   "brier": 0.0768,
-   "cost": 0.2579
+  "shift": {
+    "field": "distance_km",
+    "day_estimate": "2026-08-27",
+    "detail": {
+      "ratio_after_vs_before": 0.621,
+      "interpretation": "distance_km recorded in miles after the new app version (ratio ~ 1/1.609)",
+      "est_fare_unchanged": true
+    }
   },
-  "knn_fixed": {
-   "k": 15,
-   "auc": 0.8458,
-   "recall_at_15": 0.4766,
-   "brier": 0.1229,
-   "cost": 0.443
+  "leakage": {
+    "columns_removed": [
+      "cancel_reason",
+      "driver_arrival_min",
+      "trip_rating",
+      "actual_trip_time_min"
+    ],
+    "single_feature_auc": {
+      "cancel_reason": 1.0,
+      "driver_arrival_min": 1.0,
+      "trip_rating": 0.8474,
+      "actual_trip_time_min": 1.0
+    }
   },
-  "nn": {
-   "auc": 0.9156,
-   "recall_at_15": 0.545,
-   "hidden_layers": [
-    64,
-    32
-   ],
-   "early_stopping": true
+  "mnar": {
+    "weather_missing_share": 0.0409,
+    "weather_missing_fail_diff": 0.0294,
+    "rating_missing_share": 0.1767,
+    "rating_missing_fail_diff": 0.0553,
+    "interpretation": "informative"
+  },
+  "confounding": {
+    "global_slope": -0.2088,
+    "within_slope": 0.4643,
+    "confounder": "pickup_zone_type"
+  },
+  "validation": {
+    "logistic": {
+      "auc": 0.819,
+      "recall_at_15": 0.3507,
+      "brier": 0.1386,
+      "cost": 0.4239
+    },
+    "hgb": {
+      "auc": 0.9311,
+      "recall_at_15": 0.5762,
+      "brier": 0.0768,
+      "cost": 0.2579
+    },
+    "knn_fixed": {
+      "k": 15,
+      "auc": 0.8458,
+      "recall_at_15": 0.4766,
+      "brier": 0.1229,
+      "cost": 0.443
+    },
+    "nn": {
+      "auc": 0.9156,
+      "recall_at_15": 0.545,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "early_stopping": true
+    },
+    "local_k": {
+      "auc": 0.8648,
+      "recall_at_15": 0.5276,
+      "brier": 0.1056,
+      "cost": 0.3625
+    }
+  },
+  "knn_scaling": "scaled",
+  "investigation": {
+    "recall_before_fix": 0.2548,
+    "recall_after_fix": 0.6393
   },
   "local_k": {
-   "auc": 0.8648,
-   "recall_at_15": 0.5276,
-   "brier": 0.1056,
-   "cost": 0.3625
-  }
- },
- "knn_scaling": "scaled",
- "investigation": {
-  "recall_before_fix": 0.2548,
-  "recall_after_fix": 0.6393
- },
- "local_k": {
-  "k_selected_on": "train_only",
-  "n_resamples": 5,
-  "delta_cost_mean": 0.0277,
-  "delta_cost_std": 0.0104,
-  "claim": "worse",
-  "mean_k_by_zone_type": {
-   "airport": 5.05,
-   "downtown": 5.43,
-   "midtown": 8.42,
-   "new_city": 5.3,
-   "suburb": 5.28
+    "k_selected_on": "train_only",
+    "n_resamples": 5,
+    "delta_cost_mean": 0.0277,
+    "delta_cost_std": 0.0104,
+    "claim": "worse",
+    "mean_k_by_zone_type": {
+      "airport": 5.05,
+      "downtown": 5.43,
+      "midtown": 8.42,
+      "new_city": 5.3,
+      "suburb": 5.28
+    },
+    "failure_case_trip_ids": [
+      127873,
+      127920,
+      128143
+    ],
+    "failure_reasons": [
+      "Trip 127873 (midtown, 5.5 km, clear) was missed by Local-k: the three-neighbour estimate was 0.182, below the 0.2 threshold, while fixed k=41 estimated 0.268.",
+      "Trip 127920 (new_city, 21.1 km, clear) was missed by Local-k: the three-neighbour estimate was 0.148, below the 0.2 threshold, while fixed k=41 estimated 0.390.",
+      "Trip 128143 (midtown, 5.3 km, dust) was missed by Local-k: the three-neighbour estimate was 0.000, below the 0.2 threshold, while fixed k=41 estimated 0.415."
+    ]
   },
-  "failure_case_trip_ids": [
-   127873,
-   127920,
-   128143
-  ],
-  "failure_reasons": [
-   "Trip 127873 (midtown, 5.5 km, clear) was missed by Local-k: the three-neighbour estimate was 0.182, below the 0.2 threshold, while fixed k=41 estimated 0.268.",
-   "Trip 127920 (new_city, 21.1 km, clear) was missed by Local-k: the three-neighbour estimate was 0.148, below the 0.2 threshold, while fixed k=41 estimated 0.390.",
-   "Trip 128143 (midtown, 5.3 km, dust) was missed by Local-k: the three-neighbour estimate was 0.000, below the 0.2 threshold, while fixed k=41 estimated 0.415."
-  ]
- },
- "segment_interpretations": {
-  "0": "Cluster 0 is short-trip regulars: 3051 customers (57.0%), about 6.2 requests each, a 21.5% failure rate, 89 EGP average fare, 9.0 km average distance, 5.9% night requests and 60.9% cash payments.",
-  "1": "Cluster 1 is long high-fare riders: 1343 customers (25.1%), about 3.9 requests each, a 21.3% failure rate, 150 EGP average fare, 16.3 km average distance, 13.4% night requests and 29.3% cash payments.",
-  "2": "Cluster 2 is night riders: 957 customers (17.9%), about 3.5 requests each, a 27.7% failure rate, 80 EGP average fare, 10.4 km average distance, 84.4% night requests and 53.5% cash payments."
- },
- "review_disagreements": [
-  {
-   "review_id": "ac765ca0a0",
-   "nb_pred": "Very good",
-   "svm_pred": "Good",
-   "why": "The token 'fries' raises the linear SVM score for Good (gap 0.49) while Naive Bayes assigns it a higher log-probability under Very good (-7.32 versus -7.68), so the models split on that cue."
+  "segment_interpretations": {
+    "0": "Cluster 0 is short-trip regulars: 3051 customers (57.0%), about 6.2 requests each, a 21.5% failure rate, 89 EGP average fare, 9.0 km average distance, 5.9% night requests and 60.9% cash payments.",
+    "1": "Cluster 1 is long high-fare riders: 1343 customers (25.1%), about 3.9 requests each, a 21.3% failure rate, 150 EGP average fare, 16.3 km average distance, 13.4% night requests and 29.3% cash payments.",
+    "2": "Cluster 2 is night riders: 957 customers (17.9%), about 3.5 requests each, a 27.7% failure rate, 80 EGP average fare, 10.4 km average distance, 84.4% night requests and 53.5% cash payments."
   },
-  {
-   "review_id": "f7045bbf09",
-   "nb_pred": "Very good",
-   "svm_pred": "Very bad",
-   "why": "The token 'garlic' raises the linear SVM score for Very bad (gap 0.36) while Naive Bayes assigns it a higher log-probability under Very good (-8.32 versus -8.92), so the models split on that cue."
-  },
-  {
-   "review_id": "2b9c5e882c",
-   "nb_pred": "Excellent",
-   "svm_pred": "Very bad",
-   "why": "The token 'not' raises the linear SVM score for Very bad (gap 0.48) while Naive Bayes assigns it a higher log-probability under Excellent (-6.52 versus -6.56), so the models split on that cue."
-  },
-  {
-   "review_id": "f736bd0091",
-   "nb_pred": "Excellent",
-   "svm_pred": "Very good",
-   "why": "The token 'romantic' raises the linear SVM score for Very good (gap 0.43) while Naive Bayes assigns it a higher log-probability under Excellent (-8.89 versus -8.95), so the models split on that cue."
-  },
-  {
-   "review_id": "a7135a3a1b",
-   "nb_pred": "Excellent",
-   "svm_pred": "Good",
-   "why": "The token 'yum' raises the linear SVM score for Good (gap 0.28) while Naive Bayes assigns it a higher log-probability under Excellent (-8.06 versus -8.41), so the models split on that cue."
-  }
- ],
- "nn_scaling": {
-  "auc_scaled": 0.9078,
-  "auc_unscaled": 0.9156
- },
- "nn_decision": "do_not_deploy",
- "segmentation": {
-  "method": "kmeans",
-  "k": 3,
-  "features": [
-   "log_n_requests",
-   "fail_rate",
-   "mean_fare",
-   "mean_distance",
-   "night_share",
-   "cash_share"
-  ],
-  "scaled": true,
-  "silhouette": 0.23942113783234809,
-  "stability_ari": 0.9982814419243045,
-  "stability_method": "mean ARI between 5 random seeds"
- },
- "decision": {
-  "rules_version": "V4",
-  "policy_name": "budget_priced_lagrangian",
-  "public_holdout": {
-   "n_requests": 2879,
-   "capacity": 431,
-   "budget": 8637.0,
-   "n_actions": 431,
-   "total_cost": 8635.0,
-   "est_benefit": {
-    "no_action": 0,
-    "top_risk_contact": 3673.39,
-    "cost_aware": 8857.32,
-    "proposed": 9506.23
-   }
-  },
-  "segments_analysis": {
-   "validation": "",
-   "policy_without_segments_sim": 0,
-   "policy_with_segments_sim": 0,
-   "difference": 0,
-   "difference_std": 0,
-   "claim": "no_difference",
-   "explanation": "",
-   "segment_table": [
+  "review_disagreements": [
     {
-     "cluster": 0,
-     "n_requests": 0,
-     "mean_est_loss": 0,
-     "share_actioned": 0
+      "review_id": "ac765ca0a0",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "The token 'fries' raises the linear SVM score for Good (gap 0.49) while Naive Bayes assigns it a higher log-probability under Very good (-7.32 versus -7.68), so the models split on that cue."
+    },
+    {
+      "review_id": "f7045bbf09",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "The token 'garlic' raises the linear SVM score for Very bad (gap 0.36) while Naive Bayes assigns it a higher log-probability under Very good (-8.32 versus -8.92), so the models split on that cue."
+    },
+    {
+      "review_id": "2b9c5e882c",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very bad",
+      "why": "The token 'not' raises the linear SVM score for Very bad (gap 0.48) while Naive Bayes assigns it a higher log-probability under Excellent (-6.52 versus -6.56), so the models split on that cue."
+    },
+    {
+      "review_id": "f736bd0091",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "The token 'romantic' raises the linear SVM score for Very good (gap 0.43) while Naive Bayes assigns it a higher log-probability under Excellent (-8.89 versus -8.95), so the models split on that cue."
+    },
+    {
+      "review_id": "a7135a3a1b",
+      "nb_pred": "Excellent",
+      "svm_pred": "Good",
+      "why": "The token 'yum' raises the linear SVM score for Good (gap 0.28) while Naive Bayes assigns it a higher log-probability under Excellent (-8.06 versus -8.41), so the models split on that cue."
     }
-   ]
+  ],
+  "nn_scaling": {
+    "auc_scaled": 0.9078,
+    "auc_unscaled": 0.9156
   },
-  "calibration": {
-   "method": "",
-   "split": "",
-   "brier_before": 0,
-   "brier_after": 0
+  "nn_decision": "do_not_deploy",
+  "segmentation": {
+    "method": "kmeans",
+    "k": 3,
+    "features": [
+      "log_n_requests",
+      "fail_rate",
+      "mean_fare",
+      "mean_distance",
+      "night_share",
+      "cash_share"
+    ],
+    "scaled": true,
+    "silhouette": 0.23942113783234809,
+    "stability_ari": 0.9982814419243045,
+    "stability_method": "mean ARI between 5 random seeds"
   },
-  "uncertainty": {
-   "metric": "recall_at_15",
-   "point": 0,
-   "ci_low": 0,
-   "ci_high": 0,
-   "method": "bootstrap",
-   "n_resamples": 200
-  },
-  "error_by_group": {
-   "group": "pickup_zone_type",
-   "miss_rate": {},
-   "worst_group": ""
+  "decision": {
+    "rules_version": "V4",
+    "policy_name": "budget_priced_lagrangian",
+    "public_holdout": {
+      "n_requests": 2879,
+      "capacity": 431,
+      "budget": 8637.0,
+      "n_actions": 431,
+      "total_cost": 8635.0,
+      "est_benefit": {
+        "no_action": 0,
+        "top_risk_contact": 3673.39,
+        "cost_aware": 8857.32,
+        "proposed": 9506.23
+      }
+    },
+    "segments_analysis": {
+      "validation": "",
+      "policy_without_segments_sim": 0,
+      "policy_with_segments_sim": 0,
+      "difference": 0,
+      "difference_std": 0,
+      "claim": "no_difference",
+      "explanation": "",
+      "segment_table": [
+        {
+          "cluster": 0,
+          "n_requests": 0,
+          "mean_est_loss": 0,
+          "share_actioned": 0
+        }
+      ]
+    },
+    "calibration": {
+      "method": "isotonic",
+      "split": "trips.csv chronological split: 60% HGB training, 20% calibration fitting, 20% untouched evaluation",
+      "brier_before": 0.07601322469192127,
+      "brier_after": 0.07574513850953585
+    },
+    "uncertainty": {
+      "metric": "recall_at_15",
+      "point": 0.5840773809523809,
+      "ci_low": 0.5632018695728116,
+      "ci_high": 0.6018569796061884,
+      "method": "bootstrap",
+      "n_resamples": 200
+    },
+    "error_by_group": {
+      "group": "pickup_zone_type",
+      "miss_rate": {
+        "airport": 0.16279069767441862,
+        "downtown": 0.29457364341085274,
+        "midtown": 0.961218836565097,
+        "new_city": 0.20465116279069767,
+        "suburb": 0.22033898305084745
+      },
+      "worst_group": "midtown"
+    }
   }
- }
 }
