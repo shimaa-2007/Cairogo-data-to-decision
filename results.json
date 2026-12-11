@@ -186,19 +186,37 @@
       }
     },
     "segments_analysis": {
-      "validation": "",
-      "policy_without_segments_sim": 0,
-      "policy_with_segments_sim": 0,
-      "difference": 0,
-      "difference_std": 0,
+      "validation": "Chronological 60/20/20 split of trips.csv: HGB fitted on the first 60%, segment ratios fitted on the next 20%, policies scored on the last 20% (5509 requests) with the true labels; history and clusters from earlier rows only; bootstrap over validation requests (n=1000, seed=42).",
+      "policy_without_segments_sim": 16407.5,
+      "policy_with_segments_sim": 16437.5,
+      "difference": 30.0,
+      "difference_std": 94.76579845364337,
       "claim": "no_difference",
-      "explanation": "",
+      "explanation": "Validation: chronological split of trips.csv, first 60% fit the HGB model, next 20% fit the segment rule, last 20% (5509 requests) scored with the true labels; completed-trip history and the K-means segments (k=3) use only earlier rows. Both policies are the proposed policy under the same capacity and budget; the segment-informed one multiplies p_fail by each cluster's observed-to-predicted failure ratio (ratios from 0.9258937229492347 to 1.0510347091596233). Simulated benefit without segments 16407.5 EGP, with segments 16437.5 EGP, difference 30.0 EGP, bootstrap std 94.76579845364337 EGP over 1000 resamples of validation requests: the absolute difference is below 2 bootstrap standard deviations, so segmentation has no measurable effect. Why: the cluster ratios stay within 0.07410627705076533 of 1, so p_fail is already roughly calibrated inside every cluster and the extra cluster information changes few decisions; 126 of 5509 actions changed, while one global ratio (1.0195546682844043) changes 0. Using the submitted segments.csv instead gives difference 98.5 (std 102.07454427323489). Clusters describe customers; they do not show that an action works, and all values are simulated estimates under the published assumptions, not realized profit.",
       "segment_table": [
         {
+          "cluster": -1,
+          "n_requests": 101,
+          "mean_est_loss": 52.17821782178218,
+          "share_actioned": 0.019801980198019802
+        },
+        {
           "cluster": 0,
-          "n_requests": 0,
-          "mean_est_loss": 0,
-          "share_actioned": 0
+          "n_requests": 1890,
+          "mean_est_loss": 124.44973544973546,
+          "share_actioned": 0.14814814814814814
+        },
+        {
+          "cluster": 1,
+          "n_requests": 523,
+          "mean_est_loss": 104.05353728489484,
+          "share_actioned": 0.15487571701720843
+        },
+        {
+          "cluster": 2,
+          "n_requests": 365,
+          "mean_est_loss": 87.31506849315069,
+          "share_actioned": 0.1863013698630137
         }
       ]
     },
