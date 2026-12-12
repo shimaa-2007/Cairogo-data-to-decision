@@ -25,10 +25,10 @@ def make_requests(n: int, start: str, seed: int, shifted_after: str | None, labe
     """Requests whose failure depends on ETA and fare-per-km; one field changes unit after a day."""
     rng = np.random.default_rng(seed)
     ts = pd.Timestamp(start) + pd.to_timedelta(np.sort(rng.uniform(0, 30 * 86400, n)), unit="s")
-    distance = rng.gamma(3.0, 3.5, n).round(2) + 1
-    eta = rng.gamma(4.0, 2.2, n).round(1) + 2
+    distance = rng.gamma(3.0, 3.5, n) + 1
+    eta = rng.gamma(4.0, 2.2, n) + 2
     surge = rng.choice([1.0, 1.1, 1.5], n)
-    fare = (distance * rng.uniform(5, 15, n) * surge).round(1)
+    fare = distance * rng.uniform(5, 15, n) * surge
     logit = 1.2 - 0.35 * eta + 0.05 * fare / distance
     failed = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)
     df = pd.DataFrame({
@@ -43,7 +43,7 @@ def make_requests(n: int, start: str, seed: int, shifted_after: str | None, labe
     })
     if shifted_after:
         after = ts >= pd.Timestamp(shifted_after)
-        df.loc[after, "distance_km"] = (df.loc[after, "distance_km"] * 0.621371).round(2)
+        df.loc[after, "distance_km"] = df.loc[after, 'distance_km'] * 0.621371
     if labelled:
         df["request_failed"] = failed
         df["fare_final"] = np.where(failed == 1, 0.0, fare)  # a LEAKING column on purpose

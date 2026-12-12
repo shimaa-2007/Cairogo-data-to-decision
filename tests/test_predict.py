@@ -88,7 +88,7 @@ def test_unit_repair_undoes_the_unit_change_inside_predict(repo_dir, tmp_path):
     c = same miles sent with a pre-release date (no repair applied): the damage the repair prevents
     """
     old = make_requests(400, "2026-03-01", 21, None, False).assign(request_ts="2026-03-10 12:00:00")
-    miles = (old["distance_km"] * 0.621371).round(4)
+    miles = old['distance_km'] * 0.621371
     released = old.assign(request_ts="2026-03-24 12:00:00", distance_km=miles)   # same weekday as 03-10
     unrepaired = old.assign(distance_km=miles)
     a = run_predict(repo_dir, old, tmp_path, "old")["p_fail"]
