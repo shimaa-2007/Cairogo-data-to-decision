@@ -51,9 +51,9 @@ def main(argv: list[str] | None = None) -> None:
     }
     (args.out / "train_report.json").write_text(json.dumps(report, indent=2))
     print(f"pack v{report['pack_version']:02d} OK  recall(before→after)="
-          f"{report['investigation']['recall_before_fix']:.3f}→{report['investigation']['recall_after_fix']:.3f}  "
-          f"valid recall={report['validation_on_trips']['recall_at_15']:.3f}  "
-          f"mean p_fail={report['holdout_predictions']['mean_p_fail']:.3f}")
+          f"{report['investigation']['recall_before_fix']}→{report['investigation']['recall_after_fix']}  "
+          f"valid recall={report['validation_on_trips']['recall_at_15']}  "
+          f"mean p_fail={report['holdout_predictions']['mean_p_fail']}")
 
 
 if __name__ == "__main__":

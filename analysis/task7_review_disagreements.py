@@ -116,22 +116,22 @@ def explain(token_info: dict, text: str, nb_label: str, svm_label: str) -> str:
     if token_info["opposes"] and negation and negation != token.lower():
         why = (
             f"Negation '{negation}' sits in the review, and '{token}' still pushes the linear SVM "
-            f"toward {svm_label} (score gap {token_info['svm_gap']:.2f}) while Naive Bayes gives that "
+            f"toward {svm_label} (score gap {token_info['svm_gap']}) while Naive Bayes gives that "
             f"token a higher log-probability under {nb_label} "
-            f"({token_info['nb_log_prob']:.2f} versus {token_info['svm_class_log_prob']:.2f})."
+            f"({token_info['nb_log_prob']} versus {token_info['svm_class_log_prob']})."
         )
     elif token_info["opposes"]:
         why = (
             f"The token '{token}' raises the linear SVM score for {svm_label} "
-            f"(gap {token_info['svm_gap']:.2f}) while Naive Bayes assigns it a higher log-probability "
-            f"under {nb_label} ({token_info['nb_log_prob']:.2f} versus {token_info['svm_class_log_prob']:.2f}), "
+            f"(gap {token_info['svm_gap']}) while Naive Bayes assigns it a higher log-probability "
+            f"under {nb_label} ({token_info['nb_log_prob']} versus {token_info['svm_class_log_prob']}), "
             f"so the models split on that cue."
         )
     else:
         why = (
             f"No single token supports both labels at once, but '{token}' is the strongest cue in the review: "
-            f"its SVM gap toward {svm_label} is {token_info['svm_gap']:.2f} and its Naive Bayes gap toward "
-            f"{nb_label} is {token_info['nb_gap']:.2f}, which leaves the two models on different labels."
+            f"its SVM gap toward {svm_label} is {token_info['svm_gap']} and its Naive Bayes gap toward "
+            f"{nb_label} is {token_info['nb_gap']}, which leaves the two models on different labels."
         )
     if len(why.split()) < 8:
         raise RuntimeError("Disagreement explanation is shorter than 8 words.")

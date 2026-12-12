@@ -38,7 +38,7 @@ def _summary_problems(
     n_requests = len(decisions)
     n_actions = int((actions != "NO_ACTION").sum())
     total_cost = sum(costs[action] for action in actions)
-    total_benefit = round(float(decisions["est_benefit"].sum()), 2)
+    total_benefit = float(decisions['est_benefit'].sum())
     capacity = math.floor(float(rules["capacity_share"]) * n_requests + 1e-9)
     budget = float(rules["budget_per_request"]) * n_requests
     expected_action_counts = {
@@ -117,11 +117,11 @@ def main() -> None:
     )
     columns[2].metric(
         "Budget used (EGP)",
-        f"{summary['total_cost']:,.0f} / {summary['budget']:,.0f}",
+        f"{summary['total_cost']:,} / {summary['budget']:,}",
     )
     columns[3].metric(
         "Estimated benefit (EGP)",
-        f"{summary['est_benefit_total']:,.2f}",
+        f"{summary['est_benefit_total']:,}",
     )
 
     st.header("1. Failure-risk summary and model comparison")
@@ -203,7 +203,7 @@ def main() -> None:
         st.caption(
             "Segment-policy validation: "
             f"{segment_claim.replace('_', ' ')}; simulated benefit difference "
-            f"{segment_difference:,.2f} EGP (bootstrap SD {segment_std:,.2f} EGP)."
+            f"{segment_difference:,} EGP (bootstrap SD {segment_std:,} EGP)."
         )
     validation_segment_rows = segment_analysis.get("segment_table", [])
     if validation_segment_rows:
@@ -220,7 +220,7 @@ def main() -> None:
         st.success(
             "Use the HistGradientBoosting risk ranking with the proposed "
             f"budget-priced policy. Its public-holdout simulated benefit is "
-            f"{proposed_benefit:,.2f} EGP. Treat customer segments as descriptive: "
+            f"{proposed_benefit:,} EGP. Treat customer segments as descriptive: "
             "validation found no measurable segment-policy improvement."
         )
     else:

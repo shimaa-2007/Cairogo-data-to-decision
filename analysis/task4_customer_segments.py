@@ -124,10 +124,10 @@ def _segment_name(row: pd.Series, overall: pd.Series) -> str:
 def _sentence(cluster_id: int, row: pd.Series, n_customers: int, name: str) -> str:
     share = 100.0 * row["n_customers"] / n_customers
     text = (
-        f"Cluster {cluster_id} is {name}: {int(row['n_customers'])} customers ({share:.1f}%), "
-        f"about {row['n_requests']:.1f} requests each, a {row['fail_rate']:.1%} failure rate, "
-        f"{row['mean_fare']:.0f} EGP average fare, {row['mean_distance']:.1f} km average distance, "
-        f"{row['night_share']:.1%} night requests and {row['cash_share']:.1%} cash payments."
+        f"Cluster {cluster_id} is {name}: {int(row['n_customers'])} customers ({share}%), "
+        f"about {row['n_requests']} requests each, a {row['fail_rate'] * 100}% failure rate, "
+        f"{row['mean_fare']} EGP average fare, {row['mean_distance']} km average distance, "
+        f"{row['night_share'] * 100}% night requests and {row['cash_share'] * 100}% cash payments."
     )
     if len(text.split()) < 8:
         raise RuntimeError(f"Interpretation for cluster {cluster_id} is shorter than 8 words.")

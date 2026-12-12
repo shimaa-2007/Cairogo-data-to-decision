@@ -71,12 +71,12 @@ def find_unit_change(request_frames: list[pd.DataFrame]) -> tuple[UnitChange, di
     for column in UNIT_COLUMNS:
         x = np.log(data[column].clip(lower=1e-6).to_numpy())
         cut, explained, delta = _best_mean_shift(x, cuts)
-        detail[column] = {"variance_explained": round(explained, 4), "day": str(days[cut])[:10]}
+        detail[column] = {"variance_explained": explained, "day": str(days[cut])[:10]}
         if best is None or explained > best[1]:
             best = (column, explained, cut, delta)
     column, explained, cut, delta = best
     ratio = float(np.exp(delta))
     change = UnitChange(field=column, day=str(days[cut])[:10], factor=snap_factor(ratio))
-    detail["measured_ratio"] = round(ratio, 4)
+    detail["measured_ratio"] = ratio
     detail["chosen"] = column
     return change, detail

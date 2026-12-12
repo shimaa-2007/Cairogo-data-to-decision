@@ -79,7 +79,7 @@ def decision_problems(z, get, getpath, res, pack):
                     else:
                         cap = int(math.floor(0.15 * n + 1e-9)); used = sum(a != "NO_ACTION" for a in acts); cost = sum(ACTIONS[a] for a in acts)
                         if used > cap: bad.append(f"decisions.csv uses {used} actions; the capacity is {cap} (15% of {n})")
-                        if cost > 3.0 * n + 1e-9: bad.append(f"decisions.csv costs {cost} EGP; the budget is {3.0 * n:.0f} EGP")
+                        if cost > 3.0 * n + 1e-9: bad.append(f"decisions.csv costs {cost} EGP; the budget is {3.0 * n} EGP")
                         def eta_ok(t):
                             try: return float(H[t]["eta_estimate_min"]) > 5
                             except Exception: return False

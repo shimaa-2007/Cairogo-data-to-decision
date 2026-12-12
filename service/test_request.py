@@ -132,13 +132,13 @@ def compare_with_local(records, api_predictions, api_decisions, name):
         return
     local_predictions, local_decisions = local
     gap = max(abs(a["p_fail"] - float(b["p_fail"])) for a, b in zip(api_predictions, local_predictions))
-    check(len(api_predictions) == len(local_predictions) and gap <= 1e-9, f"{name}: /predict equals predict.py", f"max diff {gap:.2e}")
+    check(len(api_predictions) == len(local_predictions) and gap <= 1e-9, f"{name}: /predict equals predict.py", f"max diff {gap}")
     same_actions = [a["action"] for a in api_decisions] == [b["action"] for b in local_decisions]
     benefit_gap = max(abs(a["est_benefit"] - float(b["est_benefit"])) for a, b in zip(api_decisions, local_decisions))
     loss_gap = max(abs(a["est_loss"] - float(b["est_loss"])) for a, b in zip(api_decisions, local_decisions))
     check(same_actions, f"{name}: /decide actions equal policy.py")
     check(benefit_gap <= 1e-6 and loss_gap <= 1e-9, f"{name}: /decide est_loss and est_benefit equal policy.py",
-          f"max diff {max(benefit_gap, loss_gap):.2e}")
+          f"max diff {max(benefit_gap, loss_gap)}")
 
 
 # ---------- one full check of a batch ----------

@@ -98,12 +98,12 @@ def main():
     trips, loss = est_loss(req, hist)
     actions = POLICIES[x.policy](req, p, loss); check(req, actions)
     ben = np.array([0.0 if a == "NO_ACTION" else float(eib([p[i]], [loss[i]], a)[0]) for i, a in enumerate(actions)])
-    out = pd.DataFrame({"trip_id": req.trip_id, "action": actions, "p_fail": p, "completed_trips": trips.astype(int), "est_loss": loss, "est_benefit": ben.round(6)})
+    out = pd.DataFrame({"trip_id": req.trip_id, "action": actions, "p_fail": p, "completed_trips": trips.astype(int), "est_loss": loss, "est_benefit": ben})
     out.to_csv(x.output, index=False)
     if x.summary:
         s = {"n_requests": int(len(out)), "capacity": capacity(len(out)), "budget": budget(len(out)),
              "n_actions": int((out.action != "NO_ACTION").sum()), "actions_by_type": {a: int((out.action == a).sum()) for a in ACTIONS},
-             "total_cost": float(sum(COST[a] for a in out.action)), "est_benefit_total": round(float(out.est_benefit.sum()), 2),
+             "total_cost": float(sum(COST[a] for a in out.action)), "est_benefit_total": float(out.est_benefit.sum()),
              "note": "estimated benefit under published assumptions - simulated, not observed profit"}
         json.dump(s, open(x.summary, "w"), indent=1)
 

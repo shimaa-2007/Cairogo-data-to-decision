@@ -303,7 +303,7 @@ def main():
         "p_fail": p,
         "completed_trips": trips.astype(int),
         "est_loss": loss,
-        "est_benefit": np.round(ben, 6),
+        "est_benefit": ben,
     })
     out.to_csv(x.output, index=False)
     if x.summary:
@@ -317,7 +317,7 @@ def main():
             "n_actions": int((out["action"] != "NO_ACTION").sum()),
             "actions_by_type": {a: int((out["action"] == a).sum()) for a in ACTIONS},
             "total_cost": float(sum(COST[a] for a in out["action"])),
-            "est_benefit_total": round(float(out["est_benefit"].sum()), 2),
+            "est_benefit_total": float(out['est_benefit'].sum()),
             "note": "estimated benefit under published assumptions - simulated, not observed profit",
         }
         with open(x.summary, "w", encoding="utf-8") as sf:
